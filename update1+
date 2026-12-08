@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER CUIR | 1-of-1 Women's Handmade Leather Wallets ‧ 手工孤品女用皮夾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --bg-card: #ffffff;
+      --bg-warm: #f2ebe1;
+      --leather-dark: #281c15;
+      --leather-brown: #6e452b;
+      --brass-gold: #b48a4e;
+      --brass-soft: #efe6d5;
+      --text-main: #2d221c;
+      --text-muted: #6e5f55;
+      --border-line: #e4dacd;
+      --status-green: #2f5e45;
+      --shadow-soft: 0 14px 38px rgba(40, 28, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background-color: var(--leather-dark);
+      color: #f5ecdf;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .top-bar span.divider {
+      margin: 0 10px;
+      color: var(--brass-gold);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--leather-dark);
+      line-height: 1.1;
+    }
+
+    .brand-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.85rem;
+      color: var(--leather-brown);
+      letter-spacing: 0.18em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--leather-brown);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 64px 24px 42px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--brass-gold);
+      background-color: var(--brass-soft);
+      color: var(--leather-brown);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      color: var(--leather-dark);
+      line-height: 1.15;
+    }
+
+    .hero-title-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 600;
+      color: var(--leather-brown);
+      margin-top: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-desc-grid {
+      max-width: 900px;
+      margin: 26px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      text-align: left;
+      background: var(--bg-warm);
+      padding: 22px 28px;
+      border-radius: 14px;
+      border: 1px solid var(--border-line);
+    }
+
+    .hero-desc-box p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .lang-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+      margin-bottom: 6px;
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      max-width: 1240px;
+      margin: 34px auto 12px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-line);
+      background: #fff;
+      color: var(--text-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--leather-dark);
+      color: #fff;
+      border-color: var(--leather-dark);
+    }
+
+    .collection-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Product Grid */
+    .collection-grid {
+      max-width: 1240px;
+      margin: 24px auto 72px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .wallet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .wallet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(40, 28, 21, 0.12);
+    }
+
+    .wallet-card.hidden {
+      display: none;
+    }
+
+    /* Image Container */
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      background-color: #ece4d8;
+      overflow: hidden;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .wallet-card:hover .image-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .edition-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(40, 28, 21, 0.88);
+      color: #f7eedf;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(180, 138, 78, 0.55);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--status-green);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-badge.reserved {
+      color: #9e3a2d;
+      background: #fdf0ee;
+    }
+
+    /* Optional local image upload helper */
+    .upload-photo-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--leather-dark);
+      border: 1px solid var(--border-line);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      opacity: 0.88;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .upload-photo-btn:hover {
+      opacity: 1;
+      background: #ffffff;
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .item-code {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--leather-dark);
+      line-height: 1.22;
+    }
+
+    .title-zh {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--leather-brown);
+      margin-top: 5px;
+      margin-bottom: 16px;
+    }
+
+    /* Parallel Bilingual Description */
+    .bilingual-specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .spec-block {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .spec-block strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .spec-block.zh {
+      font-family: 'Noto Sans TC', sans-serif;
+      color: #54463e;
+    }
+
+    /* Price & Action Row */
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .price-en-zh {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .price-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--leather-dark);
+      line-height: 1.1;
+    }
+
+    .price-sub {
+      font-size: 0.82rem;
+      color: var(--leather-brown);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .stock-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      background: var(--brass-soft);
+      color: var(--leather-brown);
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .reserve-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--leather-dark);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      font-family: inherit;
+    }
+
+    .reserve-btn:hover {
+      background: var(--leather-brown);
+    }
+
+    .reserve-btn.is-reserved {
+      background: #8f847c;
+      cursor: default;
+    }
+
+    /* Craftsmanship Banner */
+    .craft-section {
+      max-width: 1240px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+    }
+
+    .craft-box {
+      background: var(--leather-dark);
+      color: #f6efe4;
+      border-radius: 20px;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .craft-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--brass-gold);
+      margin-bottom: 4px;
+    }
+
+    .craft-item h4 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .craft-item p {
+      font-size: 0.86rem;
+      color: #d6cabd;
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 17, 12, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--leather-dark);
+    }
+
+    .modal-card .modal-zh {
+      font-family: 'Noto Serif TC', serif;
+      color: var(--leather-brown);
+      margin-bottom: 14px;
+    }
+
+    .modal-item-preview {
+      background: var(--bg-warm);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-line);
+      background: var(--bg-warm);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .hero-desc-grid {
+        grid-template-columns: 1fr;
+      }
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="top-bar">
+    ONE-OF-A-KIND HANDMADE LEATHER GOODS • ONLY 1 PIECE PER DESIGN
+    <span class="divider">|</span>
+    全館手工真皮女用皮夾 • 每款設計全球僅此一件（孤品發售）
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-en">ATELIER CUIR</span>
+        <span class="brand-zh">手作植鞣革女用孤品皮夾</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#collection">Collection ‧ 精選系列</a>
+        <a href="#craft">Craftsmanship ‧ 手工工藝</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">1 OF 1 EXCLUSIVE EDITION ‧ 限量孤品 ‧ 僅此一件</div>
+    <h1 class="hero-title-en">Bespoke Handcrafted Leather Wallets for Women</h1>
+    <h2 class="hero-title-zh">女性專屬手工雕花與鱷魚紋真皮皮夾系列</h2>
+
+    <div class="hero-desc-grid">
+      <div class="hero-desc-box">
+        <span class="lang-label">English</span>
+        <p>
+          Each wallet in this curated gallery is handcrafted from full-grain vegetable-tanned and exotic-textured leather. Every piece is strictly a <strong>1-of-1 edition</strong>—once reserved, the exact design will never be reproduced.
+        </p>
+      </div>
+      <div class="hero-desc-box">
+        <span class="lang-label">繁體中文</span>
+        <p>
+          本系列每款皮夾皆由匠人手工裁切、雕花與縫製，嚴選頭層植鞣牛皮與立體鱷魚壓紋皮革打造。全系列堅持<strong>每款僅此一件（1/1 孤品）</strong>，售出即絕版，獻給獨一無二的妳。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Controls -->
+  <div class="filter-section" id="collection">
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Pieces ‧ 全部 (5)</button>
+      <button class="filter-btn" data-filter="croc">Croc-Textured ‧ 鱷魚紋系列 (3)</button>
+      <button class="filter-btn" data-filter="tooled">Hand-Tooled ‧ 手工雕花系列 (2)</button>
+    </div>
+    <div class="collection-count">
+      Showing <strong>5 unique 1/1 pieces</strong> ‧ 共 <strong>5 款孤品</strong>
+    </div>
+  </div>
+
+  <!-- Wallet Cards Grid -->
+  <main class="collection-grid">
+
+    <!-- PIECE 01: Image 1 (Aqua Croc-Inlay Western Organizer) -->
+    <article class="wallet-card" data-category="croc">
+      <div class="image-wrapper">
+        <img id="img-1" src="wallet-1.jpg" alt="Aqua Croc-Inlay Western Studded Leather Wallet"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22630%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6ded3%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e452b%22 font-family=%22sans-serif%22 font-size=%2222%22>Image 1: wallet-1.jpg</text><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e5f55%22 font-family=%22sans-serif%22 font-size=%2216%22>Aqua Croc Western Organizer</text></svg>'" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-1">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-1')">📷 Load Photo ‧ 載入圖片</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 01 — WESTERN BOHO SERIES</div>
+        <h3 class="title-en">Aqua Croc-Inlay Studded Leather Organizer Wallet</h3>
+        <h4 class="title-zh">湖水藍鱷魚紋拼皮西部鉚釘手工收納皮夾</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Taupe suede-finish leather overlay paired with aqua crocodile-embossed inlay, antique silver dome studs, and three floral stone conchos.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>灰褐色磨砂全粒面牛皮外框拼接湖水藍鱷魚壓紋皮革，點綴復古銀色圓釘與三枚雕花寶石康喬扣（Concho），附精美白線車縫收邊。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$115.00 USD</span>
+            <span class="price-sub">約 NT$ 3,680 / ¥830 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(1, 'Aqua Croc-Inlay Studded Leather Organizer Wallet', '湖水藍鱷魚紋拼皮西部鉚釘手工收納皮夾', '$115.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- PIECE 02: Image 2 (Dark Espresso Hand-Tooled Floral Bifold + Buffalo Nickel) -->
+    <article class="wallet-card" data-category="tooled">
+      <div class="image-wrapper">
+        <img id="img-2" src="wallet-2.jpg" alt="Espresso Hand-Tooled Floral Bifold Wallet"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22630%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6ded3%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e452b%22 font-family=%22sans-serif%22 font-size=%2222%22>Image 2: wallet-2.jpg</text><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e5f55%22 font-family=%22sans-serif%22 font-size=%2216%22>Espresso Tooled Floral Wallet</text></svg>'" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-2">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-2')">📷 Load Photo ‧ 載入圖片</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 02 — HERITAGE CARVING SERIES</div>
+        <h3 class="title-en">Espresso Hand-Tooled Floral Bifold Wallet</h3>
+        <h4 class="title-zh">濃萃深棕手工立體雕花短夾（水牛銀幣扣款）</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Deep espresso vegetable-tanned leather featuring intricate hand-carved floral & leaf tooling, heavy waxed-thread stitching, and a 1936 Buffalo Nickel snap clasp.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>深烘焙咖啡色植鞣牛皮，純手工深雕綻放花卉與唐草葉紋，搭配米色粗蠟線雙針手縫與復古 1936 年水牛印第安銀幣造型按扣。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$148.00 USD</span>
+            <span class="price-sub">約 NT$ 4,740 / ¥1,065 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(2, 'Espresso Hand-Tooled Floral Bifold Wallet', '濃萃深棕手工立體雕花短夾（水牛銀幣扣款）', '$148.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- PIECE 03: Image 3 (Chestnut Paisley Foldover Card & Coin Wallet) -->
+    <article class="wallet-card" data-category="tooled">
+      <div class="image-wrapper">
+        <img id="img-3" src="wallet-3.jpg" alt="Chestnut Paisley Embossed Leather Foldover Wallet"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22630%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6ded3%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e452b%22 font-family=%22sans-serif%22 font-size=%2222%22>Image 3: wallet-3.jpg</text><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e5f55%22 font-family=%22sans-serif%22 font-size=%2216%22>Chestnut Paisley Foldover Wallet</text></svg>'" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-3">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-3')">📷 Load Photo ‧ 載入圖片</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 03 — BOHEMIAN PAISLEY SERIES</div>
+        <h3 class="title-en">Chestnut Paisley Embossed Foldover Wallet</h3>
+        <h4 class="title-zh">栗棕擦色佩斯利雕花對折卡夾零錢包</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Hand-burnished chestnut leather richly embossed with vintage paisley motifs. Features stepped card slots on the left and a brass-snapped coin pouch on the right.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>手工擦色栗棕色植鞣皮，呈現漸層做舊光澤與精緻佩斯利藤蔓花紋，內含階梯式三卡位與古銅按扣獨立翻蓋零錢袋，輕巧實用。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$135.00 USD</span>
+            <span class="price-sub">約 NT$ 4,320 / ¥972 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(3, 'Chestnut Paisley Embossed Foldover Wallet', '栗棕擦色佩斯利雕花對折卡夾零錢包', '$135.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- PIECE 04: Image 4 (Olive Moss Hornback Croc-Textured Clutch Wallet) -->
+    <article class="wallet-card" data-category="croc">
+      <div class="image-wrapper">
+        <img id="img-4" src="wallet-4.jpg" alt="Olive Moss Hornback Crocodile-Textured Clutch Wallet"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22630%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6ded3%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e452b%22 font-family=%22sans-serif%22 font-size=%2222%22>Image 4: wallet-4.jpg</text><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e5f55%22 font-family=%22sans-serif%22 font-size=%2216%22>Olive Hornback Croc Clutch</text></svg>'" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-4">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-4')">📷 Load Photo ‧ 載入圖片</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 04 — EXOTIC HORNBACK SERIES</div>
+        <h3 class="title-en">Olive Moss Hornback Croc Clutch Organizer</h3>
+        <h4 class="title-zh">橄欖苔綠背骨鱷魚紋手工扣帶長款手拿夾</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Sculptural olive-moss hornback crocodile-textured leather with raised dorsal ridges, fine edge stitching, and a matching oval snap-tab closure.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>獨特橄欖苔綠色背骨鱷魚立體紋理皮革，保留天然脊背立體凹凸質感，搭配精緻鎖邊車縫與同皮質弧形插舌按扣設計，氣場十足。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$185.00 USD</span>
+            <span class="price-sub">約 NT$ 5,920 / ¥1,330 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(4, 'Olive Moss Hornback Croc Clutch Organizer', '橄欖苔綠背骨鱷魚紋手工扣帶長款手拿夾', '$185.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- PIECE 05: Image 5 (Lagoon Teal Croc & Plum 6-Ring Binder Wallet) -->
+    <article class="wallet-card" data-category="croc">
+      <div class="image-wrapper">
+        <img id="img-5" src="wallet-5.jpg" alt="Lagoon Teal Croc & Plum 6-Ring Binder Wallet"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22630%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6ded3%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e452b%22 font-family=%22sans-serif%22 font-size=%2222%22>Image 5: wallet-5.jpg</text><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236e5f55%22 font-family=%22sans-serif%22 font-size=%2216%22>Teal &amp; Plum 6-Ring Organizer</text></svg>'" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-5">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-5')">📷 Load Photo ‧ 載入圖片</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 05 — BOUTIQUE PLANNER WALLET</div>
+        <h3 class="title-en">Lagoon Teal Croc & Plum 6-Ring Binder Wallet</h3>
+        <h4 class="title-zh">瀉湖藍綠鱷魚紋撞色梅紫六孔活頁皮夾</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Lagoon-teal croc-embossed leather contrasted with velvety plum-purple full-grain lining, pewter metallic accent trim, card pockets, pen loop, and chrome 6-ring binder.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>清新瀉湖藍綠鱷魚壓紋撞色奢華梅紫色小牛皮內裡，點綴金屬錫灰滾邊夾層、專屬筆插環及亮銀色六孔活頁夾，兼顧皮夾與隨身手帳功能。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$168.00 USD</span>
+            <span class="price-sub">約 NT$ 5,380 / ¥1,210 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(5, 'Lagoon Teal Croc & Plum 6-Ring Binder Wallet', '瀉湖藍綠鱷魚紋撞色梅紫六孔活頁皮夾', '$168.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Craftsmanship Section -->
+  <section class="craft-section" id="craft">
+    <div class="craft-box">
+      <div class="craft-item">
+        <h3>01. Strictly 1 of 1</h3>
+        <h4>嚴格限量 • 每款僅此一件</h4>
+        <p>Every wallet is cut and finished individually. Once sold, its exact leather grain, tooling, and colorway will not return.</p>
+        <p>每一件作品皆為獨立打版製作，皮革紋路與手工雕刻皆獨一無二，售出即永久下架。</p>
+      </div>
+      <div class="craft-item">
+        <h3>02. Artisanal Leatherwork</h3>
+        <h4>匠心植鞣與手工雕花工藝</h4>
+        <p>Crafted using full-grain vegetable-tanned hides, hand-carved motifs, and heavy waxed stitching for lifelong patina.</p>
+        <p>嚴選頭層植鞣牛皮與質感壓紋皮革，經手工敲花、擦色與臘線縫合，隨時間使用越發溫潤。</p>
+      </div>
+      <div class="craft-item">
+        <h3>03. Gift-Ready Packaging</h3>
+        <h4>專屬防塵袋與精品禮盒包裝</h4>
+        <p>Each piece arrives in a linen dust bag and custom gift box with an individual 1/1 authenticity card.</p>
+        <p>隨夾附贈專屬棉麻防塵袋、手工禮盒及「1/1 孤品編號認證卡」，送禮自用皆宜。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>ATELIER CUIR</strong> • One-of-a-Kind Women's Handmade Leather Wallets ‧ 手工孤品女用皮夾專門店</p>
+    <p style="margin-top: 6px;">© 2026 Atelier Cuir. All Rights Reserved. ‧ 版權所有</p>
+  </footer>
+
+  <!-- Hidden file input for live local preview -->
+  <input type="file" id="hiddenFileInput" accept="image/*" style="display: none;" />
+
+  <!-- Reservation Modal -->
+  <div class="modal-overlay" id="reserveModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Reserve Your 1/1 Piece</h3>
+      <div class="modal-zh">預訂您的專屬孤品皮夾（僅此一件）</div>
+
+      <div class="modal-item-preview" id="modalPreview"></div>
+
+      <form onsubmit="confirmReservation(event)">
+        <div class="form-group">
+          <label>Your Name ‧ 您的姓名</label>
+          <input type="text" id="buyerName" required placeholder="e.g. Emily Lin / 林小姐" />
+        </div>
+        <div class="form-group">
+          <label>Email or Contact ‧ 電子郵件或聯絡方式</label>
+          <input type="text" id="buyerContact" required placeholder="email@example.com / Line / WeChat" />
+        </div>
+        <button type="submit" class="reserve-btn">
+          Confirm Reservation ‧ 確認鎖定此孤品
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.wallet-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Live Image Upload helper (allows user to pick local photos directly in browser)
+    let targetImgId = null;
+    const fileInput = document.getElementById('hiddenFileInput');
+
+    function triggerUpload(imgId) {
+      targetImgId = imgId;
+      fileInput.click();
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file && targetImgId) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById(targetImgId).src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+      fileInput.value = '';
+    });
+
+    // Reservation Modal logic
+    let currentReserveId = null;
+
+    function openReserveModal(id, titleEn, titleZh, price) {
+      const btn = document.querySelectorAll('.reserve-btn')[id - 1];
+      if (btn.classList.contains('is-reserved')) return;
+
+      currentReserveId = id;
+      document.getElementById('modalPreview').innerHTML = `
+        <strong>${titleEn}</strong><br>
+        <span style="color:#6e452b;">${titleZh}</span><br>
+        <span style="display:inline-block;margin-top:6px;font-weight:700;">Price ‧ 價格: ${price} (1/1 Only)</span>
+      `;
+      document.getElementById('reserveModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('reserveModal').classList.remove('open');
+    }
+
+    function confirmReservation(e) {
+      e.preventDefault();
+      if (!currentReserveId) return;
+
+      const statusBadge = document.getElementById('status-' + currentReserveId);
+      statusBadge.textContent = 'Reserved ‧ 已預訂';
+      statusBadge.classList.add('reserved');
+
+      const cardBtns = document.querySelectorAll('.wallet-card .reserve-btn');
+      const targetBtn = cardBtns[currentReserveId - 1];
+      targetBtn.textContent = 'Reserved (Sold Out 1/1) ‧ 已售出預訂';
+      targetBtn.classList.add('is-reserved');
+      targetBtn.disabled = true;
+
+      closeModal();
+      e.target.reset();
+      alert('Reservation confirmed! This 1-of-1 piece is now marked as Reserved.\n預訂成功！此 1/1 孤品已為您標記為「已預訂」。');
+    }
+  </script>
+</body>
+</html>
