@@ -8,23 +8,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Đặt hàm fallback ảnh ngay trong <head> để tránh lỗi ReferenceError khi mở file:// -->
   <script>
     const placeholderLabels = {
-      1: '1. Espresso Floral Bifold',
-      2: '2. Chestnut Paisley Foldover',
-      3: '3. Olive Hornback Croc Clutch',
-      4: '4. Teal & Plum 6-Ring Binder'
+      1: 'anh1.jpg — Ví cá sấu xanh rêu',
+      2: 'anh2.jpg — Ví còng 6 lỗ xanh ngọc',
+      3: 'anh3.jpg — Ví họa tiết Paisley nâu',
+      4: 'anh4.jpg — Ví chạm hoa nổi nút xu'
     };
 
     function handleImgError(imgEl, slot) {
       if (imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = 'true';
-      const label = placeholderLabels[slot] || ('Photo ' + slot);
+      const label = placeholderLabels[slot] || ('anh' + slot + '.jpg');
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="570">' +
         '<rect width="100%" height="100%" fill="#ebe3d5"/>' +
-        '<text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#6e452b" font-family="sans-serif" font-weight="bold" font-size="22">' + label + '</text>' +
-        '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#7d6e63" font-family="sans-serif" font-size="16">Kéo thả ảnh vào đây hoặc bấm nút góc dưới</text>' +
+        '<text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="#6e452b" font-family="sans-serif" font-weight="bold" font-size="22">' + label + '</text>' +
+        '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#7d6e63" font-family="sans-serif" font-size="16">Kéo thả ảnh vào đây hoặc đặt file ' + 'anh' + slot + '.jpg</text>' +
         '</svg>';
       imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
@@ -46,11 +45,7 @@
       --shadow-soft: 0 14px 38px rgba(40, 28, 21, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-cream);
@@ -82,22 +77,11 @@
       font-weight: 600;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
     }
 
-    .studio-btn:hover {
-      background: var(--brass-soft);
-      transform: translateY(-1px);
-    }
-
-    .studio-btn.export-btn {
-      background: var(--brass-gold);
-      color: #fff;
-    }
-
-    .studio-btn.export-btn:hover {
-      background: #9e763d;
-    }
+    .studio-btn:hover { background: var(--brass-soft); }
+    .studio-btn.export-btn { background: var(--brass-gold); color: #fff; }
+    .studio-btn.export-btn:hover { background: #9e763d; }
 
     .top-bar {
       background-color: var(--leather-dark);
@@ -108,10 +92,7 @@
       letter-spacing: 0.04em;
     }
 
-    .top-bar span.divider {
-      margin: 0 10px;
-      color: var(--brass-gold);
-    }
+    .top-bar span.divider { margin: 0 10px; color: var(--brass-gold); }
 
     header {
       position: sticky;
@@ -133,10 +114,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand { display: flex; flex-direction: column; }
 
     .brand-en {
       font-family: 'Cormorant Garamond', serif;
@@ -155,24 +133,9 @@
       margin-top: 2px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--leather-brown);
-    }
+    .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--text-main); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--leather-brown); }
 
     .hero {
       max-width: 1200px;
@@ -225,10 +188,7 @@
       border: 1px solid var(--border-line);
     }
 
-    .hero-desc-box p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
+    .hero-desc-box p { font-size: 0.93rem; color: var(--text-muted); }
 
     .lang-label {
       display: inline-block;
@@ -251,11 +211,7 @@
       gap: 14px;
     }
 
-    .filter-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .filter-btn {
       border: 1px solid var(--border-line);
@@ -266,7 +222,6 @@
       font-size: 0.86rem;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .filter-btn:hover,
@@ -276,10 +231,7 @@
       border-color: var(--leather-dark);
     }
 
-    .collection-count {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
+    .collection-count { font-size: 0.88rem; color: var(--text-muted); }
 
     .collection-grid {
       max-width: 1200px;
@@ -298,17 +250,11 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.28s ease;
     }
 
-    .wallet-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(40, 28, 21, 0.12);
-    }
-
-    .wallet-card.hidden {
-      display: none;
-    }
+    .wallet-card:hover { transform: translateY(-4px); }
+    .wallet-card.hidden { display: none; }
 
     .image-wrapper {
       position: relative;
@@ -328,11 +274,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .wallet-card:hover .image-wrapper img {
-      transform: scale(1.03);
     }
 
     .edition-badge {
@@ -345,8 +286,6 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      backdrop-filter: blur(4px);
       border: 1px solid rgba(180, 138, 78, 0.55);
     }
 
@@ -362,10 +301,7 @@
       font-weight: 600;
     }
 
-    .status-badge.reserved {
-      color: #9e3a2d;
-      background: #fdf0ee;
-    }
+    .status-badge.reserved { color: #9e3a2d; background: #fdf0ee; }
 
     .upload-photo-btn {
       position: absolute;
@@ -380,20 +316,9 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      transition: background 0.2s, transform 0.15s;
     }
 
-    .upload-photo-btn:hover {
-      background: var(--brass-soft);
-      transform: translateY(-1px);
-    }
-
-    .card-body {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
+    .card-body { padding: 26px; display: flex; flex-direction: column; flex-grow: 1; }
 
     .item-code {
       font-size: 0.76rem;
@@ -432,20 +357,9 @@
       flex-grow: 1;
     }
 
-    .spec-block {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .spec-block strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .spec-block.zh {
-      font-family: 'Noto Sans TC', sans-serif;
-      color: #54463e;
-    }
+    .spec-block { font-size: 0.88rem; color: var(--text-muted); }
+    .spec-block strong { color: var(--text-main); font-weight: 600; }
+    .spec-block.zh { font-family: 'Noto Sans TC', sans-serif; color: #54463e; }
 
     .price-row {
       display: flex;
@@ -455,15 +369,8 @@
       margin-bottom: 16px;
     }
 
-    .price-en-zh {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .price-en-zh { display: flex; flex-direction: column; }
+    .price-label { font-size: 0.75rem; color: var(--text-muted); }
 
     .price-main {
       font-family: 'Cormorant Garamond', serif;
@@ -473,12 +380,7 @@
       line-height: 1.1;
     }
 
-    .price-sub {
-      font-size: 0.83rem;
-      color: var(--leather-brown);
-      font-weight: 500;
-      margin-top: 2px;
-    }
+    .price-sub { font-size: 0.83rem; color: var(--leather-brown); font-weight: 500; margin-top: 2px; }
 
     .stock-pill {
       font-size: 0.78rem;
@@ -500,24 +402,13 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.25s ease;
       font-family: inherit;
     }
 
-    .reserve-btn:hover {
-      background: var(--leather-brown);
-    }
+    .reserve-btn:hover { background: var(--leather-brown); }
+    .reserve-btn.is-reserved { background: #8f847c; cursor: default; }
 
-    .reserve-btn.is-reserved {
-      background: #8f847c;
-      cursor: default;
-    }
-
-    .craft-section {
-      max-width: 1200px;
-      margin: 0 auto 70px;
-      padding: 0 24px;
-    }
+    .craft-section { max-width: 1200px; margin: 0 auto 70px; padding: 0 24px; }
 
     .craft-box {
       background: var(--leather-dark);
@@ -529,25 +420,9 @@
       gap: 28px;
     }
 
-    .craft-item h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      color: var(--brass-gold);
-      margin-bottom: 4px;
-    }
-
-    .craft-item h4 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1rem;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .craft-item p {
-      font-size: 0.86rem;
-      color: #d6cabd;
-      margin-bottom: 6px;
-    }
+    .craft-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--brass-gold); margin-bottom: 4px; }
+    .craft-item h4 { font-family: 'Noto Serif TC', serif; font-size: 1rem; color: #fff; margin-bottom: 10px; }
+    .craft-item p { font-size: 0.86rem; color: #d6cabd; margin-bottom: 6px; }
 
     .modal-overlay {
       position: fixed;
@@ -561,9 +436,7 @@
       z-index: 100;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-card {
       background: #fff;
@@ -586,45 +459,13 @@
       color: var(--text-muted);
     }
 
-    .modal-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--leather-dark);
-    }
+    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: var(--leather-dark); }
+    .modal-card .modal-zh { font-family: 'Noto Serif TC', serif; color: var(--leather-brown); margin-bottom: 14px; }
+    .modal-item-preview { background: var(--bg-warm); padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 0.88rem; }
 
-    .modal-card .modal-zh {
-      font-family: 'Noto Serif TC', serif;
-      color: var(--leather-brown);
-      margin-bottom: 14px;
-    }
-
-    .modal-item-preview {
-      background: var(--bg-warm);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-line);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-line); border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
 
     footer {
       border-top: 1px solid var(--border-line);
@@ -636,17 +477,14 @@
     }
 
     @media (max-width: 820px) {
-      .hero-desc-grid,
-      .collection-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-desc-grid, .collection-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div id="studio-helper-bar">
-    <span>🛠️ <strong>Chế độ gắn ảnh nhanh:</strong> Kéo thả ảnh vào từng khung hoặc bấm chọn 4 ảnh, sau đó bấm Xuất file hoàn chỉnh.</span>
+    <span>🛠️ <strong>Gắn ảnh nhanh:</strong> Kéo thả từng ảnh vào khung hoặc bấm chọn 4 ảnh, rồi bấm Xuất file hoàn chỉnh.</span>
     <button class="studio-btn" onclick="document.getElementById('multiFileInput').click()">📂 Chọn 4 ảnh cùng lúc</button>
     <button class="studio-btn export-btn" onclick="exportCompleteHtml()">💾 Xuất file HTML đã gắn sẵn ảnh</button>
   </div>
@@ -694,8 +532,8 @@
   <div class="filter-section" id="collection">
     <div class="filter-buttons">
       <button class="filter-btn active" data-filter="all">All Pieces ‧ 全部 (4)</button>
-      <button class="filter-btn" data-filter="tooled">Hand-Tooled ‧ 手工雕花系列 (2)</button>
       <button class="filter-btn" data-filter="croc">Croc-Textured ‧ 鱷魚紋系列 (2)</button>
+      <button class="filter-btn" data-filter="tooled">Hand-Tooled ‧ 手工雕花系列 (2)</button>
     </div>
     <div class="collection-count">
       Showing <strong>4 unique 1/1 pieces</strong> ‧ 共 <strong>4 款孤品</strong>
@@ -704,90 +542,16 @@
 
   <main class="collection-grid">
 
-    <!-- PIECE 01 -->
-    <article class="wallet-card" data-category="tooled" data-card-id="1">
+    <!-- ẢNH 1: Olive Moss Hornback Croc Clutch -->
+    <article class="wallet-card" data-category="croc" data-card-id="1">
       <div class="image-wrapper" data-slot="1">
-        <img id="img-1" src="wallet-1.jpg" alt="Espresso Hand-Tooled Floral Bifold Wallet" onerror="handleImgError(this, 1)" />
+        <img id="img-1" src="anh1.jpg" alt="Olive Moss Hornback Crocodile-Textured Clutch Wallet" onerror="handleImgError(this, 1)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
         <span class="status-badge" id="status-1">Available ‧ 可預訂</span>
-        <button class="upload-photo-btn" onclick="triggerUpload('img-1')">📷 Chọn / Kéo thả ảnh #1</button>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-1')">📷 Chọn / Thả ảnh #1</button>
       </div>
       <div class="card-body">
-        <div class="item-code">NO. 01 — HERITAGE CARVING SERIES</div>
-        <h3 class="title-en">Espresso Hand-Tooled Floral Bifold Wallet</h3>
-        <h4 class="title-zh">濃萃深棕手工立體雕花短夾（水牛銀幣扣款）</h4>
-
-        <div class="bilingual-specs">
-          <div class="spec-block">
-            <strong>EN:</strong> Deep espresso vegetable-tanned leather featuring intricate hand-carved floral & leaf tooling, heavy waxed-thread stitching, and a 1936 Buffalo Nickel snap clasp.
-          </div>
-          <div class="spec-block zh">
-            <strong>中文：</strong>深烘焙咖啡色植鞣牛皮，純手工深雕綻放花卉與唐草葉紋，搭配米色粗蠟線雙針手縫與復古 1936 年水牛印第安銀幣造型按扣。
-          </div>
-        </div>
-
-        <div class="price-row">
-          <div class="price-en-zh">
-            <span class="price-label">Price ‧ 孤品售價</span>
-            <span class="price-main">$148.00 USD</span>
-            <span class="price-sub">約 NT$ 4,740 / ¥1,065 RMB</span>
-          </div>
-          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
-        </div>
-
-        <button class="reserve-btn" onclick="openReserveModal(1, 'Espresso Hand-Tooled Floral Bifold Wallet', '濃萃深棕手工立體雕花短夾（水牛銀幣扣款）', '$148.00 USD')">
-          Reserve This 1/1 Piece ‧ 立即預訂孤品
-        </button>
-      </div>
-    </article>
-
-    <!-- PIECE 02 -->
-    <article class="wallet-card" data-category="tooled" data-card-id="2">
-      <div class="image-wrapper" data-slot="2">
-        <img id="img-2" src="wallet-2.jpg" alt="Chestnut Paisley Embossed Leather Foldover Wallet" onerror="handleImgError(this, 2)" />
-        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
-        <span class="status-badge" id="status-2">Available ‧ 可預訂</span>
-        <button class="upload-photo-btn" onclick="triggerUpload('img-2')">📷 Chọn / Kéo thả ảnh #2</button>
-      </div>
-      <div class="card-body">
-        <div class="item-code">NO. 02 — BOHEMIAN PAISLEY SERIES</div>
-        <h3 class="title-en">Chestnut Paisley Embossed Foldover Wallet</h3>
-        <h4 class="title-zh">栗棕擦色佩斯利雕花對折卡夾零錢包</h4>
-
-        <div class="bilingual-specs">
-          <div class="spec-block">
-            <strong>EN:</strong> Hand-burnished chestnut leather richly embossed with vintage paisley motifs. Features three stepped card slots on the left and a brass-snapped coin pouch on the right.
-          </div>
-          <div class="spec-block zh">
-            <strong>中文：</strong>手工擦色栗棕色植鞣皮，呈現漸層做舊光澤與精緻佩斯利藤蔓花紋，內含階梯式三卡位與古銅按扣獨立翻蓋零錢袋，輕巧實用。
-          </div>
-        </div>
-
-        <div class="price-row">
-          <div class="price-en-zh">
-            <span class="price-label">Price ‧ 孤品售價</span>
-            <span class="price-main">$135.00 USD</span>
-            <span class="price-sub">約 NT$ 4,320 / ¥972 RMB</span>
-          </div>
-          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
-        </div>
-
-        <button class="reserve-btn" onclick="openReserveModal(2, 'Chestnut Paisley Embossed Foldover Wallet', '栗棕擦色佩斯利雕花對折卡夾零錢包', '$135.00 USD')">
-          Reserve This 1/1 Piece ‧ 立即預訂孤品
-        </button>
-      </div>
-    </article>
-
-    <!-- PIECE 03 -->
-    <article class="wallet-card" data-category="croc" data-card-id="3">
-      <div class="image-wrapper" data-slot="3">
-        <img id="img-3" src="wallet-3.jpg" alt="Olive Moss Hornback Crocodile-Textured Clutch Wallet" onerror="handleImgError(this, 3)" />
-        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
-        <span class="status-badge" id="status-3">Available ‧ 可預訂</span>
-        <button class="upload-photo-btn" onclick="triggerUpload('img-3')">📷 Chọn / Kéo thả ảnh #3</button>
-      </div>
-      <div class="card-body">
-        <div class="item-code">NO. 03 — EXOTIC HORNBACK SERIES</div>
+        <div class="item-code">NO. 01 — EXOTIC HORNBACK SERIES</div>
         <h3 class="title-en">Olive Moss Hornback Croc Clutch Organizer</h3>
         <h4 class="title-zh">橄欖苔綠背骨鱷魚紋手工扣帶手拿皮夾</h4>
 
@@ -809,22 +573,22 @@
           <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
         </div>
 
-        <button class="reserve-btn" onclick="openReserveModal(3, 'Olive Moss Hornback Croc Clutch Organizer', '橄欖苔綠背骨鱷魚紋手工扣帶手拿皮夾', '$185.00 USD')">
+        <button class="reserve-btn" onclick="openReserveModal(1, 'Olive Moss Hornback Croc Clutch Organizer', '橄欖苔綠背骨鱷魚紋手工扣帶手拿皮夾', '$185.00 USD')">
           Reserve This 1/1 Piece ‧ 立即預訂孤品
         </button>
       </div>
     </article>
 
-    <!-- PIECE 04 -->
-    <article class="wallet-card" data-category="croc" data-card-id="4">
-      <div class="image-wrapper" data-slot="4">
-        <img id="img-4" src="wallet-4.jpg" alt="Lagoon Teal Croc & Plum 6-Ring Binder Wallet" onerror="handleImgError(this, 4)" />
+    <!-- ẢNH 2: Lagoon Teal Croc & Plum 6-Ring Binder -->
+    <article class="wallet-card" data-category="croc" data-card-id="2">
+      <div class="image-wrapper" data-slot="2">
+        <img id="img-2" src="anh2.jpg" alt="Lagoon Teal Croc & Plum 6-Ring Binder Wallet" onerror="handleImgError(this, 2)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
-        <span class="status-badge" id="status-4">Available ‧ 可預訂</span>
-        <button class="upload-photo-btn" onclick="triggerUpload('img-4')">📷 Chọn / Kéo thả ảnh #4</button>
+        <span class="status-badge" id="status-2">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-2')">📷 Chọn / Thả ảnh #2</button>
       </div>
       <div class="card-body">
-        <div class="item-code">NO. 04 — BOUTIQUE PLANNER WALLET</div>
+        <div class="item-code">NO. 02 — BOUTIQUE PLANNER WALLET</div>
         <h3 class="title-en">Lagoon Teal Croc & Plum 6-Ring Binder Wallet</h3>
         <h4 class="title-zh">瀉湖藍綠鱷魚紋撞色梅紫六孔活頁皮夾</h4>
 
@@ -846,7 +610,81 @@
           <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
         </div>
 
-        <button class="reserve-btn" onclick="openReserveModal(4, 'Lagoon Teal Croc & Plum 6-Ring Binder Wallet', '瀉湖藍綠鱷魚紋撞色梅紫六孔活頁皮夾', '$168.00 USD')">
+        <button class="reserve-btn" onclick="openReserveModal(2, 'Lagoon Teal Croc & Plum 6-Ring Binder Wallet', '瀉湖藍綠鱷魚紋撞色梅紫六孔活頁皮夾', '$168.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- ẢNH 3: Chestnut Paisley Foldover Wallet -->
+    <article class="wallet-card" data-category="tooled" data-card-id="3">
+      <div class="image-wrapper" data-slot="3">
+        <img id="img-3" src="anh3.jpg" alt="Chestnut Paisley Embossed Leather Foldover Wallet" onerror="handleImgError(this, 3)" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-3">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-3')">📷 Chọn / Thả ảnh #3</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 03 — BOHEMIAN PAISLEY SERIES</div>
+        <h3 class="title-en">Chestnut Paisley Embossed Foldover Wallet</h3>
+        <h4 class="title-zh">栗棕擦色佩斯利雕花對折卡夾零錢包</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Hand-burnished chestnut leather richly embossed with vintage paisley motifs. Features three stepped card slots on the left and a brass-snapped coin pouch on the right.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>手工擦色栗棕色植鞣皮，呈現漸層做舊光澤與精緻佩斯利藤蔓花紋，內含階梯式三卡位與古銅按扣獨立翻蓋零錢袋，輕巧實用。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$135.00 USD</span>
+            <span class="price-sub">約 NT$ 4,320 / ¥972 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(3, 'Chestnut Paisley Embossed Foldover Wallet', '栗棕擦色佩斯利雕花對折卡夾零錢包', '$135.00 USD')">
+          Reserve This 1/1 Piece ‧ 立即預訂孤品
+        </button>
+      </div>
+    </article>
+
+    <!-- ẢNH 4: Espresso Hand-Tooled Floral Bifold Wallet -->
+    <article class="wallet-card" data-category="tooled" data-card-id="4">
+      <div class="image-wrapper" data-slot="4">
+        <img id="img-4" src="anh4.jpg" alt="Espresso Hand-Tooled Floral Bifold Wallet" onerror="handleImgError(this, 4)" />
+        <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
+        <span class="status-badge" id="status-4">Available ‧ 可預訂</span>
+        <button class="upload-photo-btn" onclick="triggerUpload('img-4')">📷 Chọn / Thả ảnh #4</button>
+      </div>
+      <div class="card-body">
+        <div class="item-code">NO. 04 — HERITAGE CARVING SERIES</div>
+        <h3 class="title-en">Espresso Hand-Tooled Floral Bifold Wallet</h3>
+        <h4 class="title-zh">濃萃深棕手工立體雕花短夾（水牛銀幣扣款）</h4>
+
+        <div class="bilingual-specs">
+          <div class="spec-block">
+            <strong>EN:</strong> Deep espresso vegetable-tanned leather featuring intricate hand-carved floral & leaf tooling, heavy waxed-thread stitching, and a 1936 Buffalo Nickel snap clasp.
+          </div>
+          <div class="spec-block zh">
+            <strong>中文：</strong>深烘焙咖啡色植鞣牛皮，純手工深雕綻放花卉與唐草葉紋，搭配米色粗蠟線雙針手縫與復古 1936 年水牛印第安銀幣造型按扣。
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-en-zh">
+            <span class="price-label">Price ‧ 孤品售價</span>
+            <span class="price-main">$148.00 USD</span>
+            <span class="price-sub">約 NT$ 4,740 / ¥1,065 RMB</span>
+          </div>
+          <span class="stock-pill">Stock: 1 Only ‧ 庫存 1</span>
+        </div>
+
+        <button class="reserve-btn" onclick="openReserveModal(4, 'Espresso Hand-Tooled Floral Bifold Wallet', '濃萃深棕手工立體雕花短夾（水牛銀幣扣款）', '$148.00 USD')">
           Reserve This 1/1 Piece ‧ 立即預訂孤品
         </button>
       </div>
@@ -916,7 +754,7 @@
       if (isStudioMode) {
         for (let i = 1; i <= 4; i++) {
           try {
-            const saved = localStorage.getItem('atelier_wallet_img_' + i);
+            const saved = localStorage.getItem('atelier_wallet_v2_img_' + i);
             if (saved) {
               const imgEl = document.getElementById('img-' + i);
               if (imgEl) {
@@ -940,7 +778,7 @@
           imgEl.src = dataUrl;
         }
         try {
-          localStorage.setItem('atelier_wallet_img_' + slot, dataUrl);
+          localStorage.setItem('atelier_wallet_v2_img_' + slot, dataUrl);
         } catch (err) {}
       };
       reader.readAsDataURL(file);
@@ -996,7 +834,6 @@
 
     function exportCompleteHtml() {
       const clone = document.documentElement.cloneNode(true);
-
       const studioBar = clone.querySelector('#studio-helper-bar');
       if (studioBar) studioBar.remove();
 
@@ -1083,3 +920,4 @@
   </script>
 </body>
 </html>
+
