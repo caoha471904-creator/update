@@ -7,6 +7,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Đặt hàm fallback ảnh ngay trong <head> để tránh lỗi ReferenceError khi mở file:// -->
+  <script>
+    const placeholderLabels = {
+      1: '1. Espresso Floral Bifold',
+      2: '2. Chestnut Paisley Foldover',
+      3: '3. Olive Hornback Croc Clutch',
+      4: '4. Teal & Plum 6-Ring Binder'
+    };
+
+    function handleImgError(imgEl, slot) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const label = placeholderLabels[slot] || ('Photo ' + slot);
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="570">' +
+        '<rect width="100%" height="100%" fill="#ebe3d5"/>' +
+        '<text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#6e452b" font-family="sans-serif" font-weight="bold" font-size="22">' + label + '</text>' +
+        '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#7d6e63" font-family="sans-serif" font-size="16">Kéo thả ảnh vào đây hoặc bấm nút góc dưới</text>' +
+        '</svg>';
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+  </script>
+
   <style>
     :root {
       --bg-cream: #faf6f0;
@@ -37,7 +60,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Studio Helper Bar (Automatically removed when exported) */
     #studio-helper-bar {
       background: #1f3a2e;
       color: #f3f7f4;
@@ -77,7 +99,6 @@
       background: #9e763d;
     }
 
-    /* Top Announcement Bar */
     .top-bar {
       background-color: var(--leather-dark);
       color: #f5ecdf;
@@ -92,7 +113,6 @@
       color: var(--brass-gold);
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -154,7 +174,6 @@
       color: var(--leather-brown);
     }
 
-    /* Hero Section */
     .hero {
       max-width: 1200px;
       margin: 0 auto;
@@ -221,7 +240,6 @@
       margin-bottom: 6px;
     }
 
-    /* Filter Bar */
     .filter-section {
       max-width: 1200px;
       margin: 34px auto 12px;
@@ -263,7 +281,6 @@
       color: var(--text-muted);
     }
 
-    /* Product Grid (2 columns on desktop for 4 items balanced look) */
     .collection-grid {
       max-width: 1200px;
       margin: 24px auto 72px;
@@ -293,7 +310,6 @@
       display: none;
     }
 
-    /* Image Container with Drag & Drop support */
     .image-wrapper {
       position: relative;
       width: 100%;
@@ -372,7 +388,6 @@
       transform: translateY(-1px);
     }
 
-    /* Card Content */
     .card-body {
       padding: 26px;
       display: flex;
@@ -498,7 +513,6 @@
       cursor: default;
     }
 
-    /* Craftsmanship Banner */
     .craft-section {
       max-width: 1200px;
       margin: 0 auto 70px;
@@ -535,7 +549,6 @@
       margin-bottom: 6px;
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -632,21 +645,18 @@
 </head>
 <body>
 
-  <!-- Studio Helper Bar (Removed automatically when you export complete HTML) -->
   <div id="studio-helper-bar">
     <span>🛠️ <strong>Chế độ gắn ảnh nhanh:</strong> Kéo thả ảnh vào từng khung hoặc bấm chọn 4 ảnh, sau đó bấm Xuất file hoàn chỉnh.</span>
     <button class="studio-btn" onclick="document.getElementById('multiFileInput').click()">📂 Chọn 4 ảnh cùng lúc</button>
     <button class="studio-btn export-btn" onclick="exportCompleteHtml()">💾 Xuất file HTML đã gắn sẵn ảnh</button>
   </div>
 
-  <!-- Top Announcement -->
   <div class="top-bar">
     ONE-OF-A-KIND HANDMADE LEATHER GOODS • ONLY 1 PIECE PER DESIGN
     <span class="divider">|</span>
     全館手工真皮女用皮夾 • 每款設計全球僅此一件（孤品發售）
   </div>
 
-  <!-- Navigation -->
   <header>
     <div class="nav-container">
       <div class="brand">
@@ -660,7 +670,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-badge">1 OF 1 EXCLUSIVE EDITION ‧ 限量孤品 ‧ 僅此一件</div>
     <h1 class="hero-title-en">Bespoke Handcrafted Leather Wallets for Women</h1>
@@ -682,7 +691,6 @@
     </div>
   </section>
 
-  <!-- Filter Controls -->
   <div class="filter-section" id="collection">
     <div class="filter-buttons">
       <button class="filter-btn active" data-filter="all">All Pieces ‧ 全部 (4)</button>
@@ -694,11 +702,10 @@
     </div>
   </div>
 
-  <!-- Wallet Cards Grid -->
   <main class="collection-grid">
 
-    <!-- PIECE 01: Image 1 (Espresso Hand-Tooled Floral Bifold + Buffalo Nickel) -->
-    <article class="wallet-card" data-category="tooled">
+    <!-- PIECE 01 -->
+    <article class="wallet-card" data-category="tooled" data-card-id="1">
       <div class="image-wrapper" data-slot="1">
         <img id="img-1" src="wallet-1.jpg" alt="Espresso Hand-Tooled Floral Bifold Wallet" onerror="handleImgError(this, 1)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
@@ -734,8 +741,8 @@
       </div>
     </article>
 
-    <!-- PIECE 02: Image 2 (Chestnut Paisley Foldover Card & Coin Wallet) -->
-    <article class="wallet-card" data-category="tooled">
+    <!-- PIECE 02 -->
+    <article class="wallet-card" data-category="tooled" data-card-id="2">
       <div class="image-wrapper" data-slot="2">
         <img id="img-2" src="wallet-2.jpg" alt="Chestnut Paisley Embossed Leather Foldover Wallet" onerror="handleImgError(this, 2)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
@@ -771,8 +778,8 @@
       </div>
     </article>
 
-    <!-- PIECE 03: Image 3 (Olive Moss Hornback Croc-Textured Clutch Wallet) -->
-    <article class="wallet-card" data-category="croc">
+    <!-- PIECE 03 -->
+    <article class="wallet-card" data-category="croc" data-card-id="3">
       <div class="image-wrapper" data-slot="3">
         <img id="img-3" src="wallet-3.jpg" alt="Olive Moss Hornback Crocodile-Textured Clutch Wallet" onerror="handleImgError(this, 3)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
@@ -808,8 +815,8 @@
       </div>
     </article>
 
-    <!-- PIECE 04: Image 4 (Lagoon Teal Croc & Plum 6-Ring Binder Wallet) -->
-    <article class="wallet-card" data-category="croc">
+    <!-- PIECE 04 -->
+    <article class="wallet-card" data-category="croc" data-card-id="4">
       <div class="image-wrapper" data-slot="4">
         <img id="img-4" src="wallet-4.jpg" alt="Lagoon Teal Croc & Plum 6-Ring Binder Wallet" onerror="handleImgError(this, 4)" />
         <span class="edition-badge">Edition 1 / 1 ‧ 僅此一件</span>
@@ -847,7 +854,6 @@
 
   </main>
 
-  <!-- Craftsmanship Section -->
   <section class="craft-section" id="craft">
     <div class="craft-box">
       <div class="craft-item">
@@ -871,17 +877,14 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <p><strong>ATELIER CUIR</strong> • One-of-a-Kind Women's Handmade Leather Wallets ‧ 手工孤品女用皮夾專門店</p>
     <p style="margin-top: 6px;">© 2026 Atelier Cuir. All Rights Reserved. ‧ 版權所有</p>
   </footer>
 
-  <!-- Hidden File Inputs -->
   <input type="file" id="hiddenFileInput" accept="image/*" style="display: none;" />
   <input type="file" id="multiFileInput" accept="image/*" multiple style="display: none;" />
 
-  <!-- Reservation Modal -->
   <div class="modal-overlay" id="reserveModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -907,34 +910,22 @@
   </div>
 
   <script>
-    const placeholderLabels = {
-      1: '1. Espresso Floral Bifold',
-      2: '2. Chestnut Paisley Foldover',
-      3: '3. Olive Hornback Croc Clutch',
-      4: '4. Teal & Plum 6-Ring Binder'
-    };
+    const isStudioMode = !!document.getElementById('studio-helper-bar');
 
-    function handleImgError(imgEl, slot) {
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = 'true';
-      const label = placeholderLabels[slot] || ('Photo ' + slot);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="570">
-        <rect width="100%" height="100%" fill="#ebe3d5"/>
-        <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#6e452b" font-family="sans-serif" font-weight="bold" font-size="22">${label}</text>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#7d6e63" font-family="sans-serif" font-size="16">Kéo thả ảnh vào đây hoặc bấm nút góc dưới</text>
-      </svg>`;
-      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    // Load saved images from localStorage if available
     window.addEventListener('DOMContentLoaded', () => {
-      for (let i = 1; i <= 4; i++) {
-        try {
-          const saved = localStorage.getItem('atelier_wallet_img_' + i);
-          if (saved) {
-            document.getElementById('img-' + i).src = saved;
-          }
-        } catch (e) {}
+      if (isStudioMode) {
+        for (let i = 1; i <= 4; i++) {
+          try {
+            const saved = localStorage.getItem('atelier_wallet_img_' + i);
+            if (saved) {
+              const imgEl = document.getElementById('img-' + i);
+              if (imgEl) {
+                imgEl.removeAttribute('data-fallback-applied');
+                imgEl.src = saved;
+              }
+            }
+          } catch (e) {}
+        }
       }
     });
 
@@ -944,8 +935,10 @@
       reader.onload = (ev) => {
         const dataUrl = ev.target.result;
         const imgEl = document.getElementById('img-' + slot);
-        imgEl.removeAttribute('data-fallback-applied');
-        imgEl.src = dataUrl;
+        if (imgEl) {
+          imgEl.removeAttribute('data-fallback-applied');
+          imgEl.src = dataUrl;
+        }
         try {
           localStorage.setItem('atelier_wallet_img_' + slot, dataUrl);
         } catch (err) {}
@@ -953,54 +946,57 @@
       reader.readAsDataURL(file);
     }
 
-    // Single image upload button
     let targetSlot = null;
     const singleInput = document.getElementById('hiddenFileInput');
+    const multiInput = document.getElementById('multiFileInput');
 
     function triggerUpload(imgId) {
+      if (!singleInput) return;
       targetSlot = imgId.replace('img-', '');
       singleInput.click();
     }
 
-    singleInput.addEventListener('change', (e) => {
-      if (e.target.files[0] && targetSlot) {
-        setImageData(targetSlot, e.target.files[0]);
-      }
-      e.target.value = '';
-    });
+    if (singleInput) {
+      singleInput.addEventListener('change', (e) => {
+        if (e.target.files[0] && targetSlot) {
+          setImageData(targetSlot, e.target.files[0]);
+        }
+        e.target.value = '';
+      });
+    }
 
-    // Multi-file upload (select 4 images at once)
-    document.getElementById('multiFileInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files).slice(0, 4);
-      files.forEach((file, idx) => {
-        setImageData(idx + 1, file);
+    if (multiInput) {
+      multiInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files).slice(0, 4);
+        files.forEach((file, idx) => {
+          setImageData(idx + 1, file);
+        });
+        e.target.value = '';
       });
-      e.target.value = '';
-    });
+    }
 
-    // Drag & drop directly onto any image wrapper
-    document.querySelectorAll('.image-wrapper').forEach(wrapper => {
-      const slot = wrapper.getAttribute('data-slot');
-      wrapper.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        wrapper.classList.add('drag-over');
+    if (isStudioMode) {
+      document.querySelectorAll('.image-wrapper').forEach(wrapper => {
+        const slot = wrapper.getAttribute('data-slot');
+        wrapper.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          wrapper.classList.add('drag-over');
+        });
+        wrapper.addEventListener('dragleave', () => {
+          wrapper.classList.remove('drag-over');
+        });
+        wrapper.addEventListener('drop', (e) => {
+          e.preventDefault();
+          wrapper.classList.remove('drag-over');
+          const file = e.dataTransfer.files[0];
+          if (file) setImageData(slot, file);
+        });
       });
-      wrapper.addEventListener('dragleave', () => {
-        wrapper.classList.remove('drag-over');
-      });
-      wrapper.addEventListener('drop', (e) => {
-        e.preventDefault();
-        wrapper.classList.remove('drag-over');
-        const file = e.dataTransfer.files[0];
-        if (file) setImageData(slot, file);
-      });
-    });
+    }
 
-    // Export standalone HTML with embedded Base64 images & clean boutique UI
     function exportCompleteHtml() {
       const clone = document.documentElement.cloneNode(true);
 
-      // Remove studio helper tools from the exported customer webpage
       const studioBar = clone.querySelector('#studio-helper-bar');
       if (studioBar) studioBar.remove();
 
@@ -1010,7 +1006,6 @@
       if (hiddenSingle) hiddenSingle.remove();
       if (hiddenMulti) hiddenMulti.remove();
 
-      // Reset filters & modal state in exported file
       clone.querySelectorAll('.wallet-card').forEach(c => c.classList.remove('hidden'));
       const modal = clone.querySelector('#reserveModal');
       if (modal) modal.classList.remove('open');
@@ -1027,7 +1022,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Filter functionality
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.wallet-card');
 
@@ -1047,19 +1041,17 @@
       });
     });
 
-    // Reservation Modal logic
     let currentReserveId = null;
 
     function openReserveModal(id, titleEn, titleZh, price) {
-      const cardBtns = document.querySelectorAll('.wallet-card .reserve-btn');
-      if (cardBtns[id - 1].classList.contains('is-reserved')) return;
+      const targetBtn = document.querySelector('.wallet-card[data-card-id="' + id + '"] .reserve-btn');
+      if (!targetBtn || targetBtn.classList.contains('is-reserved')) return;
 
       currentReserveId = id;
-      document.getElementById('modalPreview').innerHTML = `
-        <strong>${titleEn}</strong><br>
-        <span style="color:#6e452b;">${titleZh}</span><br>
-        <span style="display:inline-block;margin-top:6px;font-weight:700;">Price ‧ 價格: ${price} (1/1 Only)</span>
-      `;
+      document.getElementById('modalPreview').innerHTML =
+        '<strong>' + titleEn + '</strong><br>' +
+        '<span style="color:#6e452b;">' + titleZh + '</span><br>' +
+        '<span style="display:inline-block;margin-top:6px;font-weight:700;">Price ‧ 價格: ' + price + ' (1/1 Only)</span>';
       document.getElementById('reserveModal').classList.add('open');
     }
 
@@ -1072,14 +1064,17 @@
       if (!currentReserveId) return;
 
       const statusBadge = document.getElementById('status-' + currentReserveId);
-      statusBadge.textContent = 'Reserved ‧ 已預訂';
-      statusBadge.classList.add('reserved');
+      if (statusBadge) {
+        statusBadge.textContent = 'Reserved ‧ 已預訂';
+        statusBadge.classList.add('reserved');
+      }
 
-      const cardBtns = document.querySelectorAll('.wallet-card .reserve-btn');
-      const targetBtn = cardBtns[currentReserveId - 1];
-      targetBtn.textContent = 'Reserved (Sold Out 1/1) ‧ 已售出預訂';
-      targetBtn.classList.add('is-reserved');
-      targetBtn.disabled = true;
+      const targetBtn = document.querySelector('.wallet-card[data-card-id="' + currentReserveId + '"] .reserve-btn');
+      if (targetBtn) {
+        targetBtn.textContent = 'Reserved (Sold Out 1/1) ‧ 已售出預訂';
+        targetBtn.classList.add('is-reserved');
+        targetBtn.disabled = true;
+      }
 
       closeModal();
       e.target.reset();
